@@ -39,3 +39,7 @@ PPT는 **PDF로 저장해서** 올리면 브라우저에서 바로 열린다. `.
 - `index.html`의 이메일(`your-email@example.com`)과 LinkedIn 주소
 - `data/reports.js`의 투자의견, 날짜, 요약은 실제 리포트 내용으로 교체
 - 팀 리포트를 공개할 때는 팀원 동의를 받고, 공동 작성자를 `note`에 적어두기
+
+## 파일을 같은 이름으로 바꿔 올렸는데 예전 파일이 열릴 때
+
+브라우저 캐시 때문이다. `data/reports.js`에서 경로 끝에 `?v=2`, `?v=3`처럼 숫자를 붙이거나 올리면 새 파일을 받아 온다. 예: `"reports/AI_Industry_report.pdf?v=2"`

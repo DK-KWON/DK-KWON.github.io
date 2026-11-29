@@ -46,7 +46,7 @@
     const opBadge = ["buy", "neutral", "sell"].includes(op) ? `<span class="op ${op}">${esc(r.opinion)}</span>` : "";
     const fileBtn = (path, label, style, showTag = true) => {
       if (!path) return "";
-      const ext = (path.split(".").pop() || "").toLowerCase();
+      const ext = (path.split(/[?#]/)[0].split(".").pop() || "").toLowerCase();
       const isPpt = ext === "ppt" || ext === "pptx";
       const tag = isPpt ? "PPT" : ext.toUpperCase();
       const attrs = isPpt ? "download" : 'target="_blank" rel="noopener"';

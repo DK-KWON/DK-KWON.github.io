@@ -24,7 +24,7 @@ window.REPORTS = [
     opinion: "",
     date: "2026-11",
     summary: "AI 수요는 실적으로 확인됐지만 2027년 이후 성장 속도는 신용 시장과 AI 매출이 좌우한다는 관점에서 가치사슬별 강약을 점검.",
-    report: "reports/AI_Industry_report.pdf",
+    report: "reports/AI_Industry_report.pdf?v=2",
     slides: "",
     note: ""
   },
