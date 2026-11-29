@@ -20,9 +20,9 @@ window.REPORTS = [
     sector: "전력기기",
     opinion: "",
     date: "",
-    summary: "AI 데이터센터와 전력망 투자 사이클 속 변압기·전력기기 수요를 바탕으로 실적을 추정하고 밸류에이션을 진행했다.",
+    summary: "AI 데이터센터와 전력망 투자 사이클 속 변압기·전력기기 수요를 바탕으로 실적을 추정하고 밸류에이션을 진행.",
     file: "",
-    note: "학회 2인 팀 · 실적 추정 Excel 모델, 밸류에이션 담당"
+    note: "2026-2 RICH 신입세미나"
   },
   {
     title: "Vertex Pharmaceuticals 분석",
@@ -31,9 +31,9 @@ window.REPORTS = [
     sector: "바이오",
     opinion: "",
     date: "",
-    summary: "바이오파마 산업분석부터 시작해 CF 치료제 프랜차이즈와 JOURNAVX(급성 통증) 매출 추정을 다뤘다.",
+    summary: "바이오파마 산업분석과 CF 치료제, JOURNAVX(급성 통증) 등 매출 추정.",
     file: "",
-    note: "RICH 해외주 팀 · 산업분석, JOURNAVX 매출 추정 담당"
+    note: "2026-2 RICH 해외주"
   },
   {
     title: "Intercontinental Exchange: AI 수익화와 금융 인프라",
@@ -42,7 +42,7 @@ window.REPORTS = [
     sector: "금융 인프라",
     opinion: "",
     date: "",
-    summary: "FY2025 10-K와 2026년 2분기 실적, MarketAxess 인수를 바탕으로 FDMI 사업과 AI 수익화 논리를 점검했다.",
+    summary: "MarketAxess 인수를 바탕으로 FDMI 사업과 AI 수익화 논리를 점검.",
     file: "",
-    note: ""
+    note: "2026-2 RICH 해외주"
   }
