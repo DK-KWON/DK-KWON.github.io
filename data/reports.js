@@ -63,5 +63,17 @@ window.REPORTS = [
     report: "reports/ICE_report.pdf",
     slides: "reports/ICE_PPT.pdf",
     note: "2026-2 RICH 해외주"
+  },
+  {
+    title: "美 장기금리 고착, 클래리티법이 분기점",
+    ticker: "",
+    market: "매크로",
+    sector: "금리 · 미 국채",
+    opinion: "",
+    date: "2026-08",
+    summary: "재정적자·인플레이션 우려와 해외 수요 이탈로 미 장기금리가 높게 고착된 배경을 짚고, 9월 클래리티법 진전을 분기점으로 본 시나리오별 듀레이션 대응을 제시.",
+    report: "reports/US_Treasury_report.pdf",
+    slides: "",
+    note: ""
   }
 ];
