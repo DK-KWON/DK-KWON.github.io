@@ -25,17 +25,6 @@ window.REPORTS = [
     note: "학회 2인 팀 · 실적 추정 Excel 모델, 밸류에이션 담당"
   },
   {
-    title: "Coherent Corp. 기업분석",
-    ticker: "COHR",
-    market: "해외",
-    sector: "광통신 · 포토닉스",
-    opinion: "",
-    date: "",
-    summary: "AI 데이터센터용 광트랜시버·포토닉스 수요를 중심으로 멀티플 기반 밸류에이션을 수행했다.",
-    file: "",
-    note: "금융투자학회 기업분석"
-  },
-  {
     title: "Vertex Pharmaceuticals 분석",
     ticker: "VRTX",
     market: "해외",
@@ -56,82 +45,4 @@ window.REPORTS = [
     summary: "FY2025 10-K와 2026년 2분기 실적, MarketAxess 인수를 바탕으로 FDMI 사업과 AI 수익화 논리를 점검했다.",
     file: "",
     note: ""
-  },
-  {
-    title: "원전·SMR과 AI 전력 수요",
-    ticker: "두산에너빌리티 · Centrus Energy",
-    market: "산업",
-    sector: "에너지",
-    opinion: "",
-    date: "",
-    summary: "AI 데이터센터 전력 수요 증가가 원전과 SMR 밸류체인에 미치는 영향을 분석했다.",
-    file: "",
-    note: ""
-  },
-  {
-    title: "디지털자산 입법과 스테이블코인 수혜주",
-    ticker: "헥토파이낸셜 · 우리기술투자",
-    market: "국내",
-    sector: "핀테크",
-    opinion: "",
-    date: "",
-    summary: "국내 디지털자산 법안과 스테이블코인 도입 논의가 관련 종목에 주는 노출도를 살펴봤다.",
-    file: "",
-    note: ""
-  },
-  {
-    title: "스테이블코인 법안(GENIUS·CLARITY)과 투자 전략",
-    ticker: "",
-    market: "매크로",
-    sector: "디지털자산",
-    opinion: "",
-    date: "",
-    summary: "미국 스테이블코인 입법 흐름을 정리하고 이에 따른 투자 전략을 제시했다.",
-    file: "",
-    note: ""
-  },
-  {
-    title: "미 국채 시장 스트레스와 일본 금리",
-    ticker: "",
-    market: "매크로",
-    sector: "금리",
-    opinion: "",
-    date: "",
-    summary: "미국 국채 시장의 스트레스 요인과 일본 금리 움직임이 주는 파급 효과를 다뤘다.",
-    file: "",
-    note: ""
-  },
-  {
-    title: "'AI 패러독스'와 엔터프라이즈 소프트웨어",
-    ticker: "ServiceNow · 삼성SDS",
-    market: "해외",
-    sector: "소프트웨어",
-    opinion: "",
-    date: "",
-    summary: "AI 확산이 엔터프라이즈 소프트웨어 기업에 기회인지 위협인지를 따져봤다.",
-    file: "",
-    note: ""
-  },
-  {
-    title: "SK오션플랜트: 해상풍력 정책 수혜",
-    ticker: "100090",
-    market: "국내",
-    sector: "해상풍력",
-    opinion: "",
-    date: "",
-    summary: "국내 해상풍력 정책 방향과 하부구조물 수주 가능성을 점검했다.",
-    file: "",
-    note: ""
-  },
-  {
-    title: "BGF리테일: 인플레이션 프록시",
-    ticker: "282330",
-    market: "국내",
-    sector: "유통",
-    opinion: "",
-    date: "",
-    summary: "편의점 업황을 물가 흐름의 대리 지표로 보고 BGF리테일을 분석했다.",
-    file: "",
-    note: ""
   }
-];
