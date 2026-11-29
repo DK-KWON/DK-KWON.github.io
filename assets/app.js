@@ -44,9 +44,17 @@
   function card(r) {
     const op = (r.opinion || "").toLowerCase();
     const opBadge = ["buy", "neutral", "sell"].includes(op) ? `<span class="op ${op}">${esc(r.opinion)}</span>` : "";
-    const action = r.file
-      ? `<a class="btn" href="${esc(r.file)}" target="_blank" rel="noopener">리포트 보기 (PDF)</a>`
-      : `<span class="btn disabled">준비 중</span>`;
+    const fileBtn = (path, label, primary) => {
+      if (!path) return "";
+      const ext = (path.split(".").pop() || "").toLowerCase();
+      const isPpt = ext === "ppt" || ext === "pptx";
+      const tag = isPpt ? "PPT" : ext.toUpperCase();
+      const attrs = isPpt ? "download" : 'target="_blank" rel="noopener"';
+      return `<a class="btn${primary ? "" : " ghost"}" href="${esc(path)}" ${attrs}>${label}${tag ? ` <small>${esc(tag)}</small>` : ""}</a>`;
+    };
+    const reportPath = r.report || r.file || "";
+    const buttons = fileBtn(reportPath, "리포트", true) + fileBtn(r.slides, "발표자료", !reportPath);
+    const action = buttons || `<span class="btn disabled">준비 중</span>`;
     return `<li class="card">
       <div class="meta">
         ${opBadge}

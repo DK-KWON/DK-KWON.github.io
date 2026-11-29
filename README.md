@@ -27,8 +27,10 @@ assets/app.js       필터·검색 동작
 
 1. PDF 파일 이름을 영어·숫자·하이픈으로 바꾼다. (예: `hd-electric-2026-10.pdf`) 한글이나 공백이 있으면 링크가 깨질 수 있다.
 2. 저장소의 `reports` 폴더에 들어가 **Add file → Upload files**로 PDF를 올린다.
-3. `data/reports.js`를 열고 연필 아이콘(Edit)을 눌러 항목을 추가하거나, 기존 항목의 `file`에 `"reports/hd-electric-2026-10.pdf"`처럼 경로를 넣는다.
+3. `data/reports.js`를 열고 연필 아이콘(Edit)을 눌러 해당 항목의 `report`(리포트)와 `slides`(발표자료)에 `"reports/hd-electric-report.pdf"`처럼 경로를 넣는다. 하나만 있으면 하나만 채워도 된다.
 4. **Commit changes**. 1분 정도 뒤에 사이트에 반영된다.
+
+발표자료는 PPT를 **PDF로 저장해서** 올리면 브라우저에서 바로 열린다. `.pptx`를 그대로 올리면 클릭 시 다운로드된다. 웹 업로드는 파일당 25MB까지라 큰 PPT는 PDF로 줄여서 올리는 게 좋다.
 
 `opinion`에 `"Buy"`, `"Neutral"`, `"Sell"` 중 하나를 넣으면 색깔 배지가 붙고, `date`에 `"2026-11"`처럼 넣으면 최신순으로 정렬된다.
 

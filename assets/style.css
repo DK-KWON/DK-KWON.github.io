@@ -78,12 +78,15 @@ h2 { margin: 0; font-size: 26px; letter-spacing: -.01em; }
 .ticker { margin: -4px 0 0; font-size: 13px; color: var(--muted); font-weight: 600; }
 .summary { margin: 0; font-size: 15px; color: #2f3640; flex: 1; }
 .note { margin: 0; font-size: 13px; color: var(--muted); }
-.actions { margin-top: 4px; }
+.actions { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 8px; }
 .btn {
   display: inline-block; text-decoration: none; font-size: 14px; font-weight: 700;
   padding: 8px 14px; border-radius: 8px; background: var(--accent); color: #fff;
 }
 .btn:hover { background: #0b2e46; }
+.btn small { font-size: 11px; font-weight: 700; opacity: .7; margin-left: 2px; }
+.btn.ghost { background: transparent; color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.btn.ghost:hover { background: #eef3f7; }
 .btn.disabled { background: #e6e4dd; color: var(--muted); cursor: default; }
 .empty { color: var(--muted); }
 
