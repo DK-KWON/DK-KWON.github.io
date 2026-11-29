@@ -21,11 +21,11 @@ window.REPORTS = [
     ticker: "267260",
     market: "국내",
     sector: "전력기기",
-    opinion: "",
-    date: "",
+    opinion: "Buy",
+    date: "2026-11",
     summary: "AI 데이터센터와 전력망 투자 사이클 속 변압기·전력기기 수요를 바탕으로 실적을 추정하고 밸류에이션을 진행.",
     report: "",
-    slides: "",
+    slides: "reports/HDHyundaiElectric_PPT.pdf",
     note: "2026-2 RICH 신입세미나"
   },
   {
@@ -33,11 +33,11 @@ window.REPORTS = [
     ticker: "VRTX",
     market: "해외",
     sector: "바이오",
-    opinion: "",
-    date: "",
+    opinion: "Buy",
+    date: "2026-10",
     summary: "바이오파마 산업분석과 CF 치료제, JOURNAVX(급성 통증) 등 매출 추정.",
     report: "",
-    slides: "",
+    slides: "reports/Vertex_PPT.pdf",
     note: "2026-2 RICH 해외주"
   },
   {
@@ -45,11 +45,11 @@ window.REPORTS = [
     ticker: "ICE",
     market: "해외",
     sector: "금융 인프라",
-    opinion: "",
-    date: "",
+    opinion: "Buy",
+    date: "2026-09",
     summary: "MarketAxess 인수를 바탕으로 FDMI 사업과 AI 수익화 논리를 점검.",
-    report: "",
-    slides: "",
+    report: "reports/ICE_report.pdf",
+    slides: "reports/ICE_PPT.pdf",
     note: "2026-2 RICH 해외주"
   }
 ];
