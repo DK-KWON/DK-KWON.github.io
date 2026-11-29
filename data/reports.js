@@ -8,7 +8,7 @@
 // date     : "2026-11" 처럼 연-월 (선택, 최신순 정렬에 쓰임)
 // summary  : 한두 줄 핵심 요약
 // report   : 리포트 파일 경로 (예: "reports/hd-electric-report.pdf")
-// slides   : 발표자료 파일 경로 (예: "reports/hd-electric-slides.pdf" 또는 ".pptx")
+// slides   : PPT 파일 경로 (예: "reports/hd-electric-slides.pdf" 또는 ".pptx")
 //            → 둘 다 비워두면 '준비 중', 하나만 채우면 그 버튼만 보여
 //            → PDF는 브라우저에서 바로 열리고, PPT(.pptx)는 다운로드돼
 // note     : 팀 리포트일 때 맡은 파트 등 (선택)
