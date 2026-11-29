@@ -14,7 +14,7 @@
 
 window.REPORTS = [
   {
-    title: "HD현대일렉트릭 기업분석",
+    title: "HD현대일렉트릭",
     ticker: "267260",
     market: "국내",
     sector: "전력기기",
@@ -25,7 +25,7 @@ window.REPORTS = [
     note: "2026-2 RICH 신입세미나"
   },
   {
-    title: "Vertex Pharmaceuticals 분석",
+    title: "Vertex Pharmaceuticals",
     ticker: "VRTX",
     market: "해외",
     sector: "바이오",
@@ -36,7 +36,7 @@ window.REPORTS = [
     note: "2026-2 RICH 해외주"
   },
   {
-    title: "Intercontinental Exchange: AI 수익화와 금융 인프라",
+    title: "Intercontinental Exchange",
     ticker: "ICE",
     market: "해외",
     sector: "금융 인프라",
