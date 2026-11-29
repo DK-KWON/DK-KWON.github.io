@@ -46,3 +46,4 @@ window.REPORTS = [
     file: "",
     note: "2026-2 RICH 해외주"
   }
+];
