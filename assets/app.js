@@ -44,16 +44,17 @@
   function card(r) {
     const op = (r.opinion || "").toLowerCase();
     const opBadge = ["buy", "neutral", "sell"].includes(op) ? `<span class="op ${op}">${esc(r.opinion)}</span>` : "";
-    const fileBtn = (path, label, primary) => {
+    const fileBtn = (path, label, style) => {
       if (!path) return "";
       const ext = (path.split(".").pop() || "").toLowerCase();
       const isPpt = ext === "ppt" || ext === "pptx";
       const tag = isPpt ? "PPT" : ext.toUpperCase();
       const attrs = isPpt ? "download" : 'target="_blank" rel="noopener"';
-      return `<a class="btn${primary ? "" : " ghost"}" href="${esc(path)}" ${attrs}>${label}${tag ? ` <small>${esc(tag)}</small>` : ""}</a>`;
+      return `<a class="btn ${style}" href="${esc(path)}" ${attrs}>${label}${tag ? ` <small>${esc(tag)}</small>` : ""}</a>`;
     };
+    // 발표자료(검정)는 항상 왼쪽, 리포트(흰색)는 항상 오른쪽
     const reportPath = r.report || r.file || "";
-    const buttons = fileBtn(reportPath, "리포트", true) + fileBtn(r.slides, "발표자료", !reportPath);
+    const buttons = fileBtn(r.slides, "발표자료", "dark") + fileBtn(reportPath, "리포트", "light");
     const action = buttons || `<span class="btn disabled">준비 중</span>`;
     return `<li class="card">
       <div class="meta">
