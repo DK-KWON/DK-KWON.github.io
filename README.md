@@ -1,0 +1,39 @@
+# 권동규 | Equity Research
+
+GitHub Pages로 올리는 리서치 리포트 공유 사이트.
+
+## 폴더 구조
+
+```
+index.html          메인 페이지 (이름, 소개, 연락처 수정은 여기서)
+data/reports.js     리포트 목록 ← 리포트 추가/수정은 이 파일만 고치면 됨
+reports/            리포트 PDF를 넣는 폴더
+assets/style.css    디자인
+assets/app.js       필터·검색 동작
+.nojekyll           GitHub Pages가 파일을 그대로 쓰게 하는 빈 파일 (지우지 말 것)
+```
+
+## 처음 올리기 (웹 브라우저만으로)
+
+1. GitHub에 로그인하고 오른쪽 위 **+ → New repository**를 누른다.
+2. Repository name에 **`아이디.github.io`**를 그대로 입력한다. (예: 아이디가 `dgkwon`이면 `dgkwon.github.io`)
+   공개 범위는 **Public**으로 둔다. 무료 계정에서 Pages는 공개 저장소에서만 된다.
+3. 만든 저장소에서 **Add file → Upload files**를 누르고, 압축을 푼 폴더 안의 파일과 폴더를 전부 끌어다 놓은 뒤 **Commit changes**.
+   `.nojekyll`처럼 점으로 시작하는 파일은 숨김 파일이라 안 보일 수 있다. 빠져도 사이트는 동작한다.
+4. 저장소의 **Settings → Pages**에서 Source를 **Deploy from a branch**, Branch를 **main / (root)**로 두고 Save.
+5. 1~2분 뒤 `https://아이디.github.io`에 사이트가 뜬다.
+
+## 리포트 추가하기
+
+1. PDF 파일 이름을 영어·숫자·하이픈으로 바꾼다. (예: `hd-electric-2026-10.pdf`) 한글이나 공백이 있으면 링크가 깨질 수 있다.
+2. 저장소의 `reports` 폴더에 들어가 **Add file → Upload files**로 PDF를 올린다.
+3. `data/reports.js`를 열고 연필 아이콘(Edit)을 눌러 항목을 추가하거나, 기존 항목의 `file`에 `"reports/hd-electric-2026-10.pdf"`처럼 경로를 넣는다.
+4. **Commit changes**. 1분 정도 뒤에 사이트에 반영된다.
+
+`opinion`에 `"Buy"`, `"Neutral"`, `"Sell"` 중 하나를 넣으면 색깔 배지가 붙고, `date`에 `"2026-11"`처럼 넣으면 최신순으로 정렬된다.
+
+## 꼭 고칠 것
+
+- `index.html`의 이메일(`your-email@example.com`)과 LinkedIn 주소
+- `data/reports.js`의 투자의견, 날짜, 요약은 실제 리포트 내용으로 교체
+- 팀 리포트를 공개할 때는 팀원 동의를 받고, 공동 작성자를 `note`에 적어두기
