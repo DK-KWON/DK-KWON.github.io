@@ -140,6 +140,7 @@
     const b = await getJSON(MM + "data/briefs.json");
     const it = b && b.items && b.items[0];
     if (!it || it.model === "demo") return;
+    $("brief-label").textContent = "MARKET BRIEF";
     $("brief-slot").textContent = `Claude · ${it.slot_label || ""}`;
     $("brief-hl").textContent = it.headline || "";
     const list = $("brief-list");
