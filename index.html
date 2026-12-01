@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,48 +7,69 @@
   <meta name="description" content="리서치 모음">
   <meta property="og:title" content="권동규 | Investment Research">
   <meta property="og:description" content="국내·해외 기업과 산업 및 매크로 리서치 모음">
-  <link rel="preconnect" href="https://cdn.jsdelivr.net">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("dk.theme")||"dark"}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <header class="hero">
-    <div class="wrap">
-      <p class="eyebrow">Investment Research</p>
-      <h1>권동규</h1>
-      <p class="lede">동국대학교 국제통상학과 · 통계학과<br>
-        금융투자학회 RICH 44기</p>
-      <nav class="links">
-        <a href="#reports">리포트</a>
-        <a href="https://sumptuous-salsa-da3.notion.site/41b7a0f3ecd080d5a484ee25360dd46e?v=41b7a0f3ecd080239482000cc96d047e" target="_blank" rel="noopener">신문스터디 ↗</a>
-      </nav>
+  <!-- 상단 지수 띠: 마켓 모니터(/market-monitor/)의 데이터를 그대로 읽어 온다 -->
+  <div class="strip" id="strip" hidden><div class="wrap strip-in" id="strip-in"></div></div>
+
+  <header class="wrap top">
+    <a href="./" class="brand mono">dk-kwon<span>/research</span></a>
+    <nav class="nav">
+      <a href="#reports" class="on">리포트</a>
+      <a href="/market-monitor/">마켓 모니터</a>
+      <a href="https://sumptuous-salsa-da3.notion.site/41b7a0f3ecd080d5a484ee25360dd46e?v=41b7a0f3ecd080239482000cc96d047e" target="_blank" rel="noopener">신문스터디 ↗</a>
+    </nav>
+    <div class="theme" role="group" aria-label="화면 테마">
+      <button type="button" data-t="light" aria-label="라이트 모드"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>라이트</span></button>
+      <button type="button" data-t="dark" aria-label="다크 모드"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>다크</span></button>
     </div>
   </header>
 
+  <section class="wrap hero">
+    <div class="intro">
+      <h1>권동규 <span>Investment Research</span></h1>
+      <p class="lede">동국대학교 국제통상학과 · 통계학과<br>금융투자학회 RICH 44기</p>
+      <p class="updated mono">최근 업데이트 <b id="last-date">–</b></p>
+    </div>
+    <a class="brief" href="/market-monitor/">
+      <div class="brief-top mono"><span>MARKET MONITOR</span><span>국내 시장 대시보드</span></div>
+      <p class="brief-hl">실시간 지수 · 섹터 · RS 점수 · 매크로</p>
+      <span class="brief-go">마켓 모니터 열기 →</span>
+    </a>
+  </section>
+
   <main class="wrap">
     <section id="reports">
-      <div class="section-head">
-        <h2>리포트</h2>
-        <span class="count" id="count"></span>
-      </div>
-
       <div class="toolbar">
-        <div class="filters" id="filters" role="tablist" aria-label="분류 필터"></div>
-        <input type="search" id="search" placeholder="종목, 키워드 검색" aria-label="리포트 검색">
+        <h2>리포트</h2>
+        <div class="filters" id="filters" role="group" aria-label="분류 필터"></div>
+        <label class="search">검색<input type="search" id="search" placeholder="종목, 키워드"></label>
       </div>
 
-      <ul class="grid" id="grid"></ul>
-      <p class="empty" id="empty" hidden>조건에 맞는 리포트가 없습니다.</p>
+      <div class="table">
+        <table class="rt">
+          <thead><tr><th class="c-date">날짜</th><th>분류</th><th>제목</th><th>종목</th><th>의견 · 목표주가</th><th class="r">자료</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p class="empty" id="empty" hidden>조건에 맞는 리포트가 없습니다.</p>
+      </div>
+      <nav class="pager" id="pager" aria-label="페이지"></nav>
     </section>
   </main>
 
-  <footer class="wrap foot">
-    <p>본 사이트의 리포트는 학습 목적으로 작성되었으며 투자 권유가 아닙니다.</p>
-    <p>Contact · <a href="mailto:dongkyu5326@naver.com">dongkyu5326@naver.com</a></p>
-    <p>© <span id="year"></span> 권동규</p>
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <span>본 사이트의 리포트는 학습 목적으로 작성되었으며 투자 권유가 아닙니다. · <a href="mailto:dongkyu5326@naver.com">dongkyu5326@naver.com</a></span>
+      <span>© <span id="year"></span> 권동규</span>
+    </div>
   </footer>
 
   <script src="data/reports.js"></script>
+  <script src="/market-monitor/config.js" onerror="window.MM_CONFIG=window.MM_CONFIG||{}"></script>
   <script src="assets/app.js"></script>
 </body>
 </html>
