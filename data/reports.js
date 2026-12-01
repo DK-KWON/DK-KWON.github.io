@@ -4,8 +4,10 @@
 // ticker   : 종목명/티커 (선택)
 // market   : "국내" | "해외" | "매크로" | "산업"   → 상단 필터에 쓰임
 // sector   : 섹터 태그 (선택)
-// opinion  : "Buy" | "Neutral" | "Sell" | ""      → 비워두면 배지 없음
-// date     : "2026-11" 처럼 연-월 (선택, 최신순 정렬에 쓰임)
+// opinion  : "Buy" | "Neutral" | "Sell" | ""      → 비워두면 '—'
+// target   : 목표주가, 단위까지 (예: "841,200원", "$237.14") (선택)
+// targetYear : 목표주가 기준 연도 (예: "2028E") (선택)
+// date     : "2026-11" 처럼 연-월 (선택, 최신순 정렬에 쓰임. 맨 위 리포트에 NEW 표시)
 // summary  : 한두 줄 핵심 요약
 // report   : 리포트 파일 경로 (예: "reports/hd-electric-report.pdf")
 // slides   : PPT 파일 경로 (예: "reports/hd-electric-slides.pdf" 또는 ".pptx")
@@ -34,6 +36,8 @@ window.REPORTS = [
     market: "국내",
     sector: "전력기기",
     opinion: "Buy",
+    target: "841,200원",
+    targetYear: "2028E",
     date: "2026-11",
     summary: "AI 데이터센터와 전력망 투자 사이클 속 변압기·전력기기 수요를 바탕으로 실적을 추정하고 밸류에이션을 진행.",
     report: "",
@@ -46,6 +50,8 @@ window.REPORTS = [
     market: "해외",
     sector: "바이오",
     opinion: "Buy",
+    target: "$865.84",
+    targetYear: "2028E",
     date: "2026-10",
     summary: "바이오파마 산업분석과 CF 치료제, JOURNAVX(급성 통증) 등 매출 추정.",
     report: "",
@@ -58,6 +64,8 @@ window.REPORTS = [
     market: "해외",
     sector: "금융 인프라",
     opinion: "Buy",
+    target: "$237.14",
+    targetYear: "2028E",
     date: "2026-09",
     summary: "MarketAxess 인수를 바탕으로 FDMI 사업과 AI 수익화 논리를 점검.",
     report: "reports/ICE_report.pdf",
