@@ -100,7 +100,7 @@
   drawFilters();
   render();
 
-  /* ── 상단 지수 띠 + 브리핑 카드: 마켓 모니터 데이터 ── */
+  /* ── 상단 지수 띠: 마켓 모니터 데이터 ── */
   const getJSON = (url) => fetch(url, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const fmt = (x, d) => (typeof x === "number" && isFinite(x) ? x.toLocaleString("ko-KR", { minimumFractionDigits: d, maximumFractionDigits: d }) : "–");
   const chg = (p) => (typeof p === "number" && isFinite(p) ? `<span class="${p > 0 ? "up" : p < 0 ? "down" : ""}">${p > 0 ? "+" : ""}${p.toFixed(2)}%</span>` : "");
@@ -136,18 +136,5 @@
     if (cfg.QUOTES_URL) timer = setTimeout(drawStrip, (isLive ? cfg.POLL_SEC || 15 : 120) * 1000);
   }
 
-  async function drawBrief() {
-    const b = await getJSON(MM + "data/briefs.json");
-    const it = b && b.items && b.items[0];
-    if (!it || it.model === "demo") return;
-    $("brief-label").textContent = "MARKET BRIEF";
-    $("brief-slot").textContent = `Claude · ${it.slot_label || ""}`;
-    $("brief-hl").textContent = it.headline || "";
-    const list = $("brief-list");
-    list.innerHTML = (it.issues || []).slice(0, 3).map((x) => `<li>${esc(x.title)}</li>`).join("");
-    list.hidden = !list.children.length;
-  }
-
   drawStrip();
-  drawBrief();
 })();
