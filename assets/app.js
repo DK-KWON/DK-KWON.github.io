@@ -137,4 +137,31 @@
   }
 
   drawStrip();
+
+  /* ── 시황 노트: 텔레그램 공개 채널 최근 글 (마켓 모니터 워커가 읽어 옴) ── */
+  const linkify = (s) => esc(s).replace(/(https?:\/\/[^\s<]+)/g, (u) => `<a href="${u}" target="_blank" rel="noopener">${u.replace(/^https?:\/\//, "").slice(0, 40)}</a>`);
+  const when = (iso) => {
+    const d = new Date(iso), m = Math.round((Date.now() - d) / 60000);
+    if (m < 60) return `${Math.max(1, m)}분 전`;
+    if (m < 1440) return `${Math.round(m / 60)}시간 전`;
+    return `${d.getMonth() + 1}/${d.getDate()}`;
+  };
+  async function drawNotes() {
+    const cfg = window.MM_CONFIG || {};
+    if (!cfg.TELEGRAM_URL) return;
+    const ch = cfg.TELEGRAM_CHANNEL || "dk_kwon";
+    $("notes-sub").href = `https://t.me/${ch}`;
+    const d = await getJSON(cfg.TELEGRAM_URL);
+    if (!d || d.error) return;                       // 워커가 아직 준비되지 않았으면 칸을 숨긴 채로 둠
+    const posts = (d && d.posts || []).slice(0, 4);
+    $("notes-list").innerHTML = posts.length ? posts.map((p) => {
+      const nl = p.text.indexOf("\n");
+      const head = nl > 0 && nl <= 60 ? p.text.slice(0, nl) : "";
+      const rest = head ? p.text.slice(nl + 1) : p.text;
+      return `<article class="note"><div class="note-meta"><span>${esc(when(p.date))}</span><a href="${esc(p.url)}" target="_blank" rel="noopener">원문 ↗</a></div>` +
+        (head ? `<b class="note-head">${esc(head)}</b>` : "") + `<p class="note-text">${linkify(rest)}</p></article>`;
+    }).join("") : `<p class="note-empty">아직 올라온 글이 없어요.</p>`;
+    $("notes").hidden = false;
+  }
+  drawNotes();
 })();
