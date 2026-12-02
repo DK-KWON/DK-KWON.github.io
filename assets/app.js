@@ -26,6 +26,7 @@
   });
   const newest = reports[0];
   $("last-date").textContent = (newest && newest.date) || "–";
+  $("count").textContent = reports.length;
 
   let active = "전체";
   let query = "";
@@ -53,22 +54,21 @@
     return `<a class="btn ${cls}" href="${esc(path)}" ${attrs}>${label}</a>`;
   }
 
+  const DOC = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg>';
+  const SLIDE = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4M8 21h8"/></svg>';
   function row(r) {
-    const op = (r.opinion || "").toLowerCase();
     const opCell = r.opinion
-      ? `<span class="op ${["buy", "neutral", "sell"].includes(op) ? op : ""}">${esc(r.opinion.toUpperCase())}</span>` +
-        (r.target ? `<span class="tp">TP ${esc(r.target)}${r.targetYear ? ` <i>· ${esc(r.targetYear)}</i>` : ""}</span>` : "")
+      ? `<span class="pill">${esc(r.opinion)}</span>` +
+        (r.target ? `<div class="tp">${esc(r.target)}${r.targetYear ? ` <i>${esc(r.targetYear)}</i>` : ""}</div>` : "")
       : `<span class="dash">—</span>`;
-    const files = fileBtn(r.report || r.file, "리포트", "") + fileBtn(r.slides, "PPT", "ppt");
-    const sub = [r.sector, r.note].filter(Boolean).join(" · ");
-    return `<tr>
-      <td class="c-date">${esc(r.date || "")}${r === newest ? '<span class="new">NEW</span>' : ""}</td>
-      <td class="c-cat">${esc(r.market)}</td>
-      <td class="c-title"><b>${esc(r.title)}</b>${sub ? `<div class="sub">${esc(sub)}</div>` : ""}</td>
-      <td class="c-code">${r.ticker ? esc(r.ticker) : '<span class="dash">—</span>'}</td>
-      <td class="c-op${r.opinion ? "" : " none"}">${opCell}</td>
-      <td class="c-files">${files || '<span class="btn off">준비 중</span>'}</td>
-    </tr>`;
+    const files = fileBtn(r.report || r.file, DOC + "리포트", "") + fileBtn(r.slides, SLIDE + "PPT", "");
+    return `<article class="rrow">
+      <div class="r-date"><span class="num">${esc(r.date || "")}</span>${r === newest ? '<span class="new">NEW</span>' : ""}</div>
+      <div class="r-main"><div class="r-title"><h3>${esc(r.title)}</h3>${r.ticker ? `<span class="code">${esc(r.ticker)}</span>` : ""}</div>
+        <div class="tags"><span>${esc(r.market)}</span>${r.sector ? `<span>${esc(r.sector)}</span>` : ""}${r.note ? `<span class="note">${esc(r.note)}</span>` : ""}</div></div>
+      <div class="r-op">${opCell}</div>
+      <div class="r-files">${files || '<span class="btn off">준비 중</span>'}</div>
+    </article>`;
   }
 
   function render() {
@@ -129,12 +129,40 @@
     }
     if (!items.length) return;
     const isLive = live && live.session === "open" && Object.keys(liveMap).length;
-    $("strip-in").innerHTML = items.map(([n, v, p, d]) => `<span>${n} <b>${fmt(v, d)}</b> ${chg(p)}</span>`).join("") +
+    $("strip-in").innerHTML = items.map(([n, v, p, d]) => `<span>${n}<b>${fmt(v, d)}</b>${chg(p)}</span>`).join("") +
       (isLive ? '<span class="live">● LIVE</span>' : m && m.asof ? `<span class="asof">종가 기준 ${esc(m.asof)}</span>` : "");
     $("strip").hidden = false;
     clearTimeout(timer);
     if (cfg.QUOTES_URL) timer = setTimeout(drawStrip, (isLive ? cfg.POLL_SEC || 15 : 120) * 1000);
   }
 
+  async function paintRegime() {
+    const rg = await getJSON(MM + "data/regime.json");
+    const sc = rg && rg.score;
+    if (typeof sc !== "number") return;
+    const [lab, cls] = sc >= 60 ? ["공격", "att"] : sc >= 40 ? ["중립", "mid"] : ["방어", "def"];
+    const el = $("mm-pill");
+    el.textContent = `${lab} ${Math.round(sc)}점`; el.className = "pill " + cls; el.hidden = false;
+  }
   drawStrip();
+  paintRegime();
+
+  /* ── 시황: 시황 봇이 마켓 모니터에 올린 아침·저녁 시황 (data/briefs.json) ── */
+  const linkify = (s) => esc(s).replace(/(https?:\/\/[^\s<]+)/g, (u) => `<a href="${u}" target="_blank" rel="noopener">${u.replace(/^https?:\/\//, "").slice(0, 40)}</a>`);
+  async function drawNotes() {
+    const cfg = window.MM_CONFIG || {};
+    if (cfg.TELEGRAM_LINK) $("notes-sub").href = cfg.TELEGRAM_LINK;
+    const d = await getJSON(MM + "data/briefs.json");
+    const list = (d && d.briefs || []).slice(0, 3);
+    if (!list.length) return;
+    $("notes-list").innerHTML = list.map((b, i) => {
+      const lines = b.text.split("\n");
+      const day = (/\[(.+?)\]/.exec(lines[0]) || [])[1] || b.date;
+      const body = lines.slice(1).filter((l) => l.trim() && !l.trim().startsWith("※")).slice(0, 6).join("\n");
+      return `<details class="note"${i === 0 ? " open" : ""}><summary><span class="note-tag ${b.mode === "pm" ? "pm" : ""}">${esc(b.label)}</span><b>${esc(day)}</b></summary>` +
+        `<p class="note-text">${linkify(body)}</p><a class="note-more" href="${MM}#kr">전체 보기 →</a></details>`;
+    }).join("");
+    $("notes").hidden = false;
+  }
+  drawNotes();
 })();
