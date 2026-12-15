@@ -25,8 +25,9 @@
     return a._i - b._i;
   });
   const newest = reports[0];
-  $("last-date").textContent = (newest && newest.date) || "–";
-  $("count").textContent = reports.length;
+  const dot = (d) => String(d || "").replace(/-/g, ".");
+  $("last-date").textContent = (newest && dot(newest.date)) || "–";
+  $("count").textContent = String(reports.length).padStart(2, "0");
 
   let active = "전체";
   let query = "";
@@ -36,7 +37,7 @@
   function drawFilters() {
     filterBox.innerHTML = FILTERS.map((f) => {
       const n = f === "전체" ? reports.length : reports.filter((r) => r.market === f).length;
-      return `<button type="button" data-f="${f}" aria-pressed="${f === active}">${f} <span class="n">(${n})</span></button>`;
+      return `<button type="button" data-f="${f}" aria-pressed="${f === active}">${f}<span class="n">${n}</span></button>`;
     }).join("");
   }
   filterBox.addEventListener("click", (e) => {
@@ -54,18 +55,16 @@
     return `<a class="btn ${cls}" href="${esc(path)}" ${attrs}>${label}</a>`;
   }
 
-  const DOC = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg>';
-  const SLIDE = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4M8 21h8"/></svg>';
   function row(r) {
     const opCell = r.opinion
-      ? `<span class="pill">${esc(r.opinion)}</span>` +
+      ? `<div class="op">${esc(r.opinion)}</div>` +
         (r.target ? `<div class="tp">${esc(r.target)}${r.targetYear ? ` <i>${esc(r.targetYear)}</i>` : ""}</div>` : "")
       : `<span class="dash">—</span>`;
-    const files = fileBtn(r.report || r.file, DOC + "리포트", "") + fileBtn(r.slides, SLIDE + "PPT", "");
+    const files = fileBtn(r.report || r.file, "리포트", "") + fileBtn(r.slides, "PPT", "");
     return `<article class="rrow">
-      <div class="r-date"><span class="num">${esc(r.date || "")}</span>${r === newest ? '<span class="new">NEW</span>' : ""}</div>
+      <div class="r-date"><span>${esc(dot(r.date))}</span>${r === newest ? '<span class="new">NEW</span>' : ""}</div>
       <div class="r-main"><div class="r-title"><h3>${esc(r.title)}</h3>${r.ticker ? `<span class="code">${esc(r.ticker)}</span>` : ""}</div>
-        <div class="tags"><span>${esc(r.market)}</span>${r.sector ? `<span>${esc(r.sector)}</span>` : ""}${r.note ? `<span class="note">${esc(r.note)}</span>` : ""}</div></div>
+        <div class="tags"><span>${esc(r.market)}</span>${r.sector ? `<span>${esc(r.sector)}</span>` : ""}${r.note ? `<span class="memo">${esc(r.note)}</span>` : ""}</div></div>
       <div class="r-op">${opCell}</div>
       <div class="r-files">${files || '<span class="btn off">준비 중</span>'}</div>
     </article>`;
@@ -142,7 +141,7 @@
     if (typeof sc !== "number") return;
     const [lab, cls] = sc >= 60 ? ["공격", "att"] : sc >= 40 ? ["중립", "mid"] : ["방어", "def"];
     const el = $("mm-pill");
-    el.textContent = `${lab} ${Math.round(sc)}점`; el.className = "pill " + cls; el.hidden = false;
+    el.textContent = `${lab} ${Math.round(sc)}`; el.className = "regime " + cls; el.hidden = false;
   }
   drawStrip();
   paintRegime();
