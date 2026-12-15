@@ -19,14 +19,14 @@
 
 window.REPORTS = [
   {
-    title: "AI 산업분석: 수요보다 돈줄이 성장 속도를 정한다",
+    title: "AI 산업분석: 수요보다 돈줄이 속도를 정한다",
     ticker: "",
     market: "산업",
     sector: "AI 인프라",
     opinion: "",
     date: "2026-11",
     summary: "AI 수요는 실적으로 확인됐지만 2027년 이후 성장 속도는 신용 시장과 AI 매출이 좌우한다는 관점에서 가치사슬별 강약을 점검.",
-    report: "reports/AI_Industry_report.pdf?v=2",
+    report: "reports/AI_Industry_report.pdf?v=3",
     slides: "",
     note: "개인 리서치"
   },
@@ -54,7 +54,7 @@ window.REPORTS = [
     targetYear: "2028E",
     date: "2026-10",
     summary: "바이오파마 산업분석과 CF 치료제, JOURNAVX(급성 통증) 등 매출 추정.",
-    report: "",
+    report: "reports/Vertex_report.pdf",
     slides: "reports/Vertex_PPT.pdf",
     note: "2026-2 RICH 해외주"
   },
@@ -73,14 +73,14 @@ window.REPORTS = [
     note: "2026-2 RICH 해외주"
   },
   {
-    title: "美 장기금리 고착, 클래리티법이 분기점",
+    title: "美 장기금리는 고착, 9월 클래리티법이 분기점",
     ticker: "",
     market: "매크로",
     sector: "금리 · 미 국채",
     opinion: "",
     date: "2026-08",
     summary: "재정적자·인플레이션 우려와 해외 수요 이탈로 미 장기금리가 높게 고착된 배경을 짚고, 9월 클래리티법 진전을 분기점으로 본 시나리오별 대응을 제시.",
-    report: "reports/US_Treasury_report.pdf",
+    report: "reports/US_Treasury_report.pdf?v=2",
     slides: "",
     note: "개인 리서치"
   }
