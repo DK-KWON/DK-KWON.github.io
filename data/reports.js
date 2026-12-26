@@ -68,7 +68,7 @@ window.REPORTS = [
     targetYear: "2028E",
     date: "2026-09",
     summary: "MarketAxess 인수를 바탕으로 FDMI 사업과 AI 수익화 논리를 점검.",
-    report: "reports/ICE_report.pdf",
+    report: "reports/ICE_report.pdf?v=2",
     slides: "reports/ICE_PPT.pdf",
     note: "2026-2 RICH 해외주"
   },
